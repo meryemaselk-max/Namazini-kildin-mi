@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NamazınıKıldınMı</title>
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NamazınıKıldınMı" />
+  <link id="dynamicManifest" rel="manifest" href="" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <style>
+    :root {
+      --bg-deep: #021a14;
+      --emerald-dark: #04392b;
+      --emerald-mid: #08634a;
+      --gold-bright: #fef08a;
+      --gold: #f59e0b;
+      --gold-dark: #92400e;
+      --text: #f3fdf9;
+      --muted: #b7ebd6;
+      --ok: #10b981;
+      --locked: rgba(15, 23, 42, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
+
+    body {
+      min-height: 100dvh;
+      color: var(--text);
+      padding-bottom: 88px;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.16), transparent 45%),
+        repeating-linear-gradient(45deg, rgba(251, 191, 36, 0.04) 0px, rgba(251, 191, 36, 0.04) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(251, 191, 36, 0.04) 0px, rgba(251, 191, 36, 0.04) 1px, transparent 1px, transparent 18px),
+        linear-gradient(180deg, #064e3b 0%, #03261d 55%, #01130e 100%);
+    }
+
+    .screen { max-width: 480px; margin: 0 auto; padding: 14px; }
+    .hidden { display: none !important; }
+
+    .ornate-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(8, 99, 74, 0.92), rgba(3, 41, 31, 0.97));
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(253, 224, 71, 0.55);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 4px rgba(2, 26, 20, 0.65),
+        inset 0 0 0 5.5px rgba(245, 158, 11, 0.35);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gate { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .gate-box { width: 100%; max-width: 450px; display: grid; gap: 12px; }
+    .gate h1 { text-align: center; font-size: 25px; color: var(--gold-bright); text-shadow: 0 2px 12px rgba(245,158,11,0.35); }
+    .gate p.desc { text-align: center; font-size: 13px; color: var(--muted); }
+    label { font-size: 12px; font-weight: 700; color: var(--gold-bright); display: block; margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      background: #02241b; color: #fff; font-size: 15px;
+    }
+
+    .btn {
+      width: 100%; padding: 13px 16px; border-radius: 16px; border: none;
+      font-weight: 800; font-size: 14px; cursor: pointer; transition: transform .1s ease, opacity .15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: linear-gradient(135deg, #fef08a, #f59e0b 55%, #b45309); color: #05221a; box-shadow: 0 6px 18px rgba(245,158,11,0.3); }
+    .btn-emerald { background: linear-gradient(135deg, #0d9488, #064e3b); color: #fef9c3; border: 1px solid rgba(253,224,71,0.5); }
+    .btn-outline { background: rgba(255,255,255,0.06); color: var(--gold-bright); border: 1px solid rgba(253,224,71,0.45); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pill { font-size: 12px; padding: 8px 12px; border-radius: 12px; background: rgba(0,0,0,0.32); border: 1px solid rgba(253,224,71,0.28); color: var(--gold-bright); text-align: center; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .hello { font-size: 17px; font-weight: 800; color: var(--gold-bright); }
+    .chip { background: rgba(251,191,36,0.16); border: 1px solid rgba(251,191,36,0.48); color: var(--gold-bright); padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .chip:active { transform: scale(0.95); }
+
+    .seccade-wrap { position: relative; border-radius: 28px; overflow: hidden; border: 2px solid #f59e0b; box-shadow: 0 22px 48px rgba(0,0,0,0.65); margin-bottom: 14px; }
+    .seccade-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; pointer-events: none; }
+    .next-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; color: var(--gold-bright); background: rgba(2,26,20,0.65); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(253,224,71,0.35); }
+    .countdown { font-size: 40px; font-weight: 900; letter-spacing: 2px; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,0.9); margin: 6px 0; font-variant-numeric: tabular-nums; }
+    .next-time { font-size: 12px; color: var(--gold-bright); background: rgba(2,26,20,0.72); padding: 4px 12px; border-radius: 999px; }
+
+    .prayer-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px; border-radius: 16px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.32), rgba(245,158,11,0.08));
+      border: 1px solid rgba(253,224,71,0.22); margin-bottom: 8px;
+    }
+    .prayer-item:last-child { margin-bottom: 0; }
+    .prayer-name { font-weight: 800; font-size: 14px; color: #fff; }
+    .prayer-time { font-size: 13px; color: var(--gold-bright); margin-left: 8px; font-variant-numeric: tabular-nums; }
+    .prayer-state { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+
+    .check-btn {
+      padding: 8px 13px; border-radius: 12px; border: 1px solid rgba(253,224,71,0.5);
+      background: rgba(251,191,36,0.14); color: var(--gold-bright); font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .check-btn.done { background: var(--ok); border-color: var(--ok); color: #022017; }
+    .check-btn.locked { background: var(--locked); border-color: rgba(148,163,184,0.35); color: #94a3b8; cursor: not-allowed; }
+
+    .color-row { display: flex; justify-content: center; gap: 10px; margin: 8px 0 14px; }
+    .color-dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+    .color-dot.active { border-color: #fef08a; transform: scale(1.16); box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.3); }
+
+    .zikir-jewel-frame {
+      position: relative; width: 284px; margin: 12px auto 16px; padding: 12px;
+      border-radius: 60px 60px 114px 114px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255,255,255,0.45), transparent 28%),
+        radial-gradient(circle at 82% 12%, rgba(254,240,138,0.4), transparent 28%),
+        linear-gradient(150deg, rgba(254,240,138,0.35), rgba(245,158,11,0.12), rgba(254,240,138,0.35));
+      border: 1.5px solid rgba(254,240,138,0.65);
+      box-shadow: 0 24px 54px rgba(0,0,0,0.72), inset 0 0 18px rgba(254,240,138,0.18);
+    }
+    .gem-dot {
+      position: absolute; width: 11px; height: 11px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #fef08a 45%, #d97706 100%);
+      box-shadow: 0 0 8px rgba(254,240,138,0.9), inset 0 0 2px rgba(255,255,255,0.95); pointer-events: none;
+    }
+    .gem-top-c { top: 4px; left: 50%; transform: translateX(-50%); }
+    .gem-top-l { top: 26px; left: 32px; }
+    .gem-top-r { top: 26px; right: 32px; }
+    .gem-mid-l { top: 48%; left: 3px; transform: translateY(-50%); }
+    .gem-mid-r { top: 48%; right: 3px; transform: translateY(-50%); }
+    .gem-bot-l { bottom: 38px; left: 34px; }
+    .gem-bot-r { bottom: 38px; right: 34px; }
+    .gem-bot-c { bottom: 4px; left: 50%; transform: translateX(-50%); }
+
+    .zikir-shell {
+      width: 100%; padding: 22px 18px 24px; border-radius: 48px 48px 98px 98px;
+      background: linear-gradient(145deg, #f8fafc, #94a3b8 36%, #334155 72%, #cbd5e1);
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.9), 0 10px 24px rgba(0,0,0,0.55);
+      display: flex; flex-direction: column; align-items: center; gap: 18px; border: 2px solid #fef08a;
+      transition: background .25s ease, border-color .25s ease;
+    }
+    .zikir-shell.theme-gold { background: linear-gradient(145deg, #fef9c3, #f59e0b 40%, #92400e 78%, #fde047); border-color: #fffbeb; }
+    .zikir-shell.theme-emerald { background: linear-gradient(145deg, #34d399, #059669 38%, #022c22 78%, #10b981); border-color: #fef08a; }
+    .zikir-shell.theme-navy { background: linear-gradient(145deg, #60a5fa, #1e3a8a 42%, #0f172a 82%, #3b82f6); border-color: #e0f2fe; }
+    .zikir-shell.theme-pearl { background: linear-gradient(145deg, #ffffff, #e2e8f0 45%, #94a3b8 85%, #f8fafc); border-color: #fde68a; }
+
+    .lcd {
+      width: 100%; background: #9db49a; color: #0f2114; border-radius: 16px; padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 38px; font-weight: 900;
+      text-align: right; letter-spacing: 3px; box-shadow: inset 0 5px 12px rgba(0,0,0,0.45); border: 2px solid #1e293b;
+    }
+    .zikir-controls { width: 100%; display: flex; align-items: center; justify-content: center; position: relative; min-height: 118px; }
+    .big-metal-btn {
+      width: 114px; height: 114px; border-radius: 50%; border: 3px solid #fef9c3; cursor: pointer;
+      background: radial-gradient(circle at 32% 28%, #ffffff, #94a3b8 55%, #1e293b 100%);
+      box-shadow: 0 10px 0 #0f172a, 0 16px 24px rgba(0,0,0,0.6), inset 0 3px 6px rgba(255,255,255,0.85);
+      color: #0f172a; font-weight: 900; font-size: 13px;
+    }
+    .big-metal-btn:active { transform: translateY(8px) scale(0.96); box-shadow: 0 2px 0 #0f172a; }
+    .reset-metal-btn {
+      position: absolute; right: 4px; bottom: 4px; width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid #fef08a; cursor: pointer; font-size: 10px; font-weight: 900; color: #fff;
+      background: radial-gradient(circle at 35% 30%, #ef4444, #7f1d1d); box-shadow: 0 4px 0 #450a0a;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(1, 14, 10, 0.82); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 60;
+    }
+    .modal-wrap { width: 100%; max-width: 360px; display: grid; gap: 12px; }
+    .streak-card-preview {
+      border-radius: 28px; padding: 22px 20px 26px; text-align: center;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(254, 240, 138, 0.22), transparent 55%),
+        linear-gradient(160deg, #065f46 0%, #033326 60%, #011c15 100%);
+      border: 2.5px solid #f59e0b;
+      box-shadow: 0 22px 48px rgba(0,0,0,0.7), inset 0 0 0 4px rgba(2,26,20,0.55), inset 0 0 0 5.5px rgba(253,224,71,0.4);
+    }
+    .streak-creator { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: rgba(254, 240, 138, 0.85); font-weight: 700; margin-bottom: 14px; }
+    .streak-flame { font-size: 56px; line-height: 1; filter: drop-shadow(0 6px 16px rgba(245,158,11,0.55)); margin-bottom: 6px; }
+    .streak-num { font-size: 58px; font-weight: 900; color: #fef08a; line-height: 1; text-shadow: 0 4px 18px rgba(245,158,11,0.4); }
+    .streak-subtitle { font-size: 15px; font-weight: 800; color: #fff; margin-top: 6px; }
+    .streak-msg { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.5; padding: 10px 12px; border-radius: 14px; background: rgba(0,0,0,0.28); border: 1px solid rgba(253,224,71,0.25); }
+    .streak-footer { font-size: 11px; color: var(--gold-bright); margin-top: 14px; font-weight: 700; letter-spacing: 0.4px; }
+
+    .yn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .yn-btn { padding: 12px; border-radius: 14px; border: 1px solid rgba(253,224,71,0.4); background: rgba(0,0,0,0.3); color: #fff; font-weight: 800; cursor: pointer; }
+    .yn-btn.active-yes { background: var(--ok); color: #022017; border-color: var(--ok); }
+    .yn-btn.active-no { background: #7f1d1d; color: #fecaca; border-color: #f87171; }
+
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(2, 24, 18, 0.96); border-top: 1.5px solid rgba(253,224,71,0.45);
+      display: flex; justify-content: space-around; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 30;
+    }
+    .nav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px; border-radius: 12px; }
+    .nav button.active { color: var(--gold-bright); background: rgba(251,191,36,0.16); }
+  </style>
+</head>
+<body>
+
+  <section id="gate" class="gate">
+    <div class="gate-box ornate-card">
+      <h1>✦ NamazınıKıldınMı ✦</h1>
+      <p class="desc">Zümrüt & altın varak namaz takip uygulaması. Devam etmek için bilgileri tamamla.</p>
+      <div><label for="gateName">İsmin</label><input id="gateName" type="text" placeholder="Örn: Asel" /></div>
+      <div>
+        <label for="gateCity">İl</label>
+        <select id="gateCity"></select>
+        <button id="gateGpsBtn" class="btn btn-outline" style="margin-top:8px;" type="button">GPS Konumunu Kullan</button>
+      </div>
+      <div>
+        <label>1. Ana Ekrana Ekle</label>
+        <button id="gateInstallBtn" class="btn btn-emerald" type="button">Ana Ekrana Ekle</button>
+        <div id="installInfo" class="pill" style="margin-top:8px;">Kurulum bekleniyor</div>
+      </div>
+      <div>
+        <label>2. Bildirim İzni (Zorunlu)</label>
+        <button id="gateNotifBtn" class="btn btn-gold" type="button">Bildirimlere İzin Ver</button>
+        <div id="notifInfo" class="pill" style="margin-top:8px;">İzin verilmedi</div>
+      </div>
+      <button id="enterAppBtn" class="btn btn-gold" type="button" disabled>Uygulamaya Gir</button>
+    </div>
+  </section>
+
+  <main id="app" class="screen hidden">
+    <div class="topbar">
+      <div class="hello" id="helloText">Selam</div>
+      <div style="display:flex; gap:6px;">
+        <button class="chip" id="streakBadge" type="button" title="Seri kartını aç">🔥 0 Gün</button>
+        <button class="chip" id="changeCityBtn" type="button">📍 İl</button>
+      </div>
+    </div>
+
+    <section id="tab-vakitler">
+      <div class="seccade-wrap">
+        <svg viewBox="0 0 400 228" width="100%" height="228" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="rugGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0b7a5c"/><stop offset="50%" stop-color="#054735"/><stop offset="100%" stop-color="#022219"/>
+            </linearGradient>
+            <linearGradient id="goldLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fde047"/>
+            </linearGradient>
+            <pattern id="arabesque" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M14 0 L28 14 L14 28 L0 14 Z" fill="none" stroke="rgba(253,224,71,0.16)" stroke-width="0.9"/>
+              <circle cx="14" cy="14" r="4" fill="none" stroke="rgba(253,224,71,0.22)" stroke-width="0.8"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="228" fill="url(#rugGrad)"/>
+          <rect x="14" y="14" width="372" height="200" rx="16" fill="url(#arabesque)" stroke="url(#goldLeaf)" stroke-width="3"/>
+          <path d="M48 214 L48 112 Q48 42 200 20 Q352 42 352 112 L352 214" fill="rgba(2,24,18,0.34)" stroke="url(#goldLeaf)" stroke-width="2.6"/>
+          <path d="M64 214 L64 116 Q64 56 200 36 Q336 56 336 116 L336 214" fill="none" stroke="rgba(254,249,195,0.45)" stroke-width="1.2" stroke-dasharray="5 5"/>
+          <circle cx="200" cy="48" r="5" fill="url(#goldLeaf)"/>
+        </svg>
+        <div class="seccade-overlay">
+          <div class="next-label" id="nextLabel">Sonraki Vakit</div>
+          <div class="countdown" id="countdown">--:--:--</div>
+          <div class="next-time" id="citySub">Yükleniyor...</div>
+        </div>
+      </div>
+
+      <div id="reminderBox" class="ornate-card hidden" style="border-color:#fef08a;">
+        <div class="card-title" id="reminderTitle">Namazını kıldın mı?</div>
+        <div class="yn-group">
+          <button class="btn btn-gold" id="yesPrayerBtn" type="button">Evet, Kıldım</button>
+          <button class="btn btn-outline" id="snoozePrayerBtn" type="button">15 dk sonra hatırlatma</button>
+        </div>
+      </div>
+
+      <div class="ornate-card">
+        <div class="card-title">
+          <span>Bugünkü Vakitler</span>
+          <span id="unlockHint" style="font-size:11px; color:var(--muted);">Vakti gelince açılır</span>
+        </div>
+        <div id="prayerList"></div>
+      </div>
+    </section>
+
+    <section id="tab-zikir" class="hidden">
+      <div class="ornate-card" style="text-align:center;">
+        <div class="card-title"><span>Taşlı Metalik Zikirmatik</span></div>
+        <select id="zikirPhrase" style="margin-bottom:8px;">
+          <option value="Sübhanallah">Sübhanallah</option>
+          <option value="Elhamdülillah">Elhamdülillah</option>
+          <option value="Allahu Ekber">Allahu Ekber</option>
+          <option value="Estağfirullah">Estağfirullah</option>
+        </select>
+
+        <div class="color-row" id="zikirColorRow">
+          <button type="button" class="color-dot" data-theme="silver" title="Gümüş" style="background:linear-gradient(135deg,#f8fafc,#64748b);"></button>
+          <button type="button" class="color-dot" data-theme="gold" title="Altın Varak" style="background:linear-gradient(135deg,#fef08a,#b45309);"></button>
+          <button type="button" class="color-dot" data-theme="emerald" title="Zümrüt Yeşili" style="background:linear-gradient(135deg,#34d399,#064e3b);"></button>
+          <button type="button" class="color-dot" data-theme="navy" title="Gece Laciverti" style="background:linear-gradient(135deg,#60a5fa,#1e3a8a);"></button>
+          <button type="button" class="color-dot" data-theme="pearl" title="Sedef Beyazı" style="background:linear-gradient(135deg,#ffffff,#cbd5e1);"></button>
+        </div>
+
+        <div class="zikir-jewel-frame">
+          <span class="gem-dot gem-top-c"></span><span class="gem-dot gem-top-l"></span><span class="gem-dot gem-top-r"></span>
+          <span class="gem-dot gem-mid-l"></span><span class="gem-dot gem-mid-r"></span>
+          <span class="gem-dot gem-bot-l"></span><span class="gem-dot gem-bot-r"></span><span class="gem-dot gem-bot-c"></span>
+          <div class="zikir-shell" id="zikirShell">
+            <div class="lcd" id="zikirLcd">00000</div>
+            <div class="zikir-controls">
+              <button id="zikirTapBtn" class="big-metal-btn" type="button">BAS</button>
+              <button id="zikirResetBtn" class="reset-metal-btn" type="button">0</button>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:12px; color:var(--muted);">Sıfırlamak için kırmızı tuşa 2 kez hızlı bas.</p>
+      </div>
+    </section>
+
+    <section id="tab-ozet" class="hidden">
+      <div class="ornate-card">
+        <div class="card-title"><span>Günlük Namaz Özeti</span></div>
+        <div id="summaryText" style="font-size:14px; line-height:1.6;"></div>
+      </div>
+      <div class="ornate-card">
+        <div class="card-title"><span>Bugün Kur'an okudun mu?</span></div>
+        <div class="yn-group">
+          <button class="yn-btn" id="quranYes" type="button">Evet</button>
+          <button class="yn-btn" id="quranNo" type="button">Hayır</button>
+        </div>
+      </div>
+      <div class="ornate-card">
+        <div class="card-title"><span>Bugün zikir çektin mi?</span></div>
+        <div class="yn-group">
+          <button class="yn-btn" id="dhikrYes" type="button">Evet</button>
+          <button class="yn-btn" id="dhikrNo" type="button">Hayır</button>
+        </div>
+      </div>
+      <div class="ornate-card">
+        <div class="card-title"><span>Günün Ayeti / Duası</span></div>
+        <p id="dailyVerse" style="font-size:14px; line-height:1.6; color:var(--gold-bright);"></p>
+      </div>
+    </section>
+
+    <section id="tab-ayarlar" class="hidden">
+      <div class="ornate-card">
+        <div class="card-title"><span>Ayarlar</span></div>
+        <label for="setName">İsim</label>
+        <input id="setName" type="text" style="margin-bottom:10px;" />
+        <label for="setStyle">Bildirim Dili</label>
+        <select id="setStyle" style="margin-bottom:12px;">
+          <option value="sade">Sade ([İsim], öğle namazını kıldın mı?)</option>
+          <option value="samimi">Samimi ([İsim], öğle vakti geldi, kıldın mı?)</option>
+        </select>
+        <label style="display:flex; align-items:center; gap:8px; margin-bottom:12px; cursor:pointer;">
+          <input id="testUnlockToggle" type="checkbox" style="width:auto;" />
+          <span>Vakit kilidini geçici aç (test için)</span>
+        </label>
+        <button class="btn btn-gold" id="saveSettingsBtn" type="button" style="margin-bottom:10px;">Kaydet</button>
+        <button class="btn btn-outline" id="installFromSettingsBtn" type="button" style="margin-bottom:10px;">Ana Ekrana Ekle</button>
+        <button class="btn btn-outline" id="testNotifBtn" type="button">Test Bildirimi Gönder</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="streakModal" class="modal-backdrop hidden">
+    <div class="modal-wrap">
+      <div class="streak-card-preview">
+        <div class="streak-creator">Meryem Asel Korkmaz</div>
+        <div class="streak-flame">🔥</div>
+        <div class="streak-num" id="modalStreakNum">0</div>
+        <div class="streak-subtitle">Günlük Seri</div>
+        <div class="streak-msg" id="modalStreakMsg">Namazını Kıldın mı? uygulamasında 0 günlük serim var!</div>
+        <div class="streak-footer">✦ NamazınıKıldınMı ✦</div>
+      </div>
+      <button class="btn btn-gold" id="saveStreakImgBtn" type="button">Resmi Kaydet (Arka Plansız PNG)</button>
+      <button class="btn btn-outline" id="closeStreakModalBtn" type="button">Kapat</button>
+    </div>
+  </div>
+
+  <nav id="bottomNav" class="nav hidden">
+    <button class="active" data-tab="vakitler">🕌<span>Vakitler</span></button>
+    <button data-tab="zikir">📿<span>Zikirmatik</span></button>
+    <button data-tab="ozet">📖<span>Özet</span></button>
+    <button data-tab="ayarlar">⚙️<span>Ayarlar</span></button>
+  </nav>
+
+  <script>
+    const CITIES = ["Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"];
+    const PRAYERS = [
+      { key: "Fajr", label: "Sabah" },
+      { key: "Dhuhr", label: "Öğle" },
+      { key: "Asr", label: "İkindi" },
+      { key: "Maghrib", label: "Akşam" },
+      { key: "Isha", label: "Yatsı" }
+    ];
+    const VERSES = [
+      "“Muhakkak ki namaz, müminler üzerine vakitleri belirlenmiş bir farzdır.” (Nisâ, 103)",
+      "“Unuttuğunda Rabbini an.” (Kehf, 24)",
+      "“Kalpler ancak Allah’ı anmakla huzur bulur.” (Ra’d, 28)"
+    ];
+
+    const todayKey = () => new Date().toISOString().slice(0, 10);
+    const store = {
+      get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+      set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
+    };
+
+    let state = store.get("nk_v4_state", {
+      name: "", city: "İstanbul", coords: null, style: "sade",
+      onboarded: false, testUnlock: false, zikirCount: 0, zikirTheme: "silver", days: {}
+    });
+    if (!state.days[todayKey()]) {
+      state.days[todayKey()] = { done: {}, snoozed: {}, ezanNotified: {}, askNotified: {}, quran: null, dhikr: null };
+    }
+    const dayNow = state.days[todayKey()];
+    dayNow.ezanNotified = dayNow.ezanNotified || {};
+    dayNow.askNotified = dayNow.askNotified || {};
+    dayNow.snoozed = dayNow.snoozed || {};
+    dayNow.done = dayNow.done || {};
+
+    let timings = { Fajr: "06:45", Dhuhr: "13:12", Asr: "15:48", Maghrib: "18:10", Isha: "19:35" };
+    let deferredPrompt = null;
+    let activeReminderKey = null;
+    let currentStreak = 0;
+
+    (function setupPWA() {
+      const manifestObj = {
+        name: "NamazınıKıldınMı", short_name: "NamazınıKıldınMı",
+        start_url: "./", scope: "./", display: "standalone",
+        background_color: "#021a14", theme_color: "#064e3b",
+        icons: [{ src: "./icon-512.png", sizes: "512x512", type: "image/png" }]
+      };
+      const mBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      document.getElementById("dynamicManifest").href = URL.createObjectURL(mBlob);
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    })();
+
+    const gateCity = document.getElementById("gateCity");
+    CITIES.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c; opt.textContent = c;
+      if (c === state.city) opt.selected = true;
+      gateCity.appendChild(opt);
+    });
+    document.getElementById("gateName").value = state.name || "";
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault(); deferredPrompt = e;
+      document.getElementById("installInfo").textContent = "Kurulum penceresi hazır.";
+    });
+
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const res = await deferredPrompt.userChoice;
+        document.getElementById("installInfo").textContent = res.outcome === "accepted" ? "Ana ekrana eklendi ✓" : "Kurulum iptal edildi.";
+        deferredPrompt = null;
+      } else {
+        alert("iPhone/Safari: Alttaki Paylaş (↑) → Ana Ekrana Ekle.\nAndroid/Chrome: Sağ üst ⋮ → Uygulamayı yükle / Ana ekrana ekle.");
+      }
+    }
+
+    document.getElementById("gateInstallBtn").addEventListener("click", triggerInstall);
+    document.getElementById("installFromSettingsBtn").addEventListener("click", triggerInstall);
+
+    function hasNotifGatePassed() { return !("Notification" in window) || Notification.permission === "granted"; }
+    function refreshGate() {
+      const nameVal = document.getElementById("gateName").value.trim();
+      const notifInfo = document.getElementById("notifInfo");
+      if (!("Notification" in window)) notifInfo.textContent = "Bildirim API yok (geçiş açık).";
+      else if (Notification.permission === "granted") notifInfo.textContent = "Bildirim izni verildi ✓";
+      else notifInfo.textContent = "İzin verilmeden giriş kapalı.";
+      document.getElementById("enterAppBtn").disabled = !(nameVal.length > 0 && hasNotifGatePassed());
+    }
+
+    document.getElementById("gateName").addEventListener("input", refreshGate);
+    document.getElementById("gateNotifBtn").addEventListener("click", async () => {
+      if (!("Notification" in window)) { refreshGate(); return; }
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") alert("Devam etmek için bildirimlere izin vermelisin.");
+      refreshGate();
+    });
+
+    document.getElementById("gateGpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) return alert("GPS desteklenmiyor.");
+      navigator.geolocation.getCurrentPosition((pos) => {
+        state.coords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        store.set("nk_v4_state", state);
+        document.getElementById("installInfo").textContent = "GPS konumu alındı ✓";
+        fetchTimings();
+      }, () => alert("Konum alınamadı."));
+    });
+
+    document.getElementById("enterAppBtn").addEventListener("click", () => {
+      state.name = document.getElementById("gateName").value.trim();
+      state.city = gateCity.value;
+      state.onboarded = true;
+      store.set("nk_v4_state", state);
+      openApp();
+    });
+
+    function openApp() {
+      document.getElementById("gate").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+      document.getElementById("setName").value = state.name;
+      document.getElementById("setStyle").value = state.style;
+      document.getElementById("testUnlockToggle").checked = !!state.testUnlock;
+      document.getElementById("dailyVerse").textContent = VERSES[new Date().getDate() % VERSES.length];
+      applyZikirTheme(state.zikirTheme);
+      renderAll();
+      fetchTimings();
+    }
+
+    async function fetchTimings() {
+      try {
+        const url = state.coords
+          ? `https://api.aladhan.com/v1/timings?latitude=${state.coords.lat}&longitude=${state.coords.lon}&method=13`
+          : `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(state.city)}&country=Turkey&method=13`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json?.data?.timings) { timings = json.data.timings; renderPrayerList(); }
+      } catch (_) {}
+    }
+
+    function isPrayerTimeReached(key) {
+      if (state.testUnlock) return true;
+      const now = new Date();
+      const [hh, mm] = (timings[key] || "23:59").slice(0, 5).split(":").map(Number);
+      return now >= new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+    }
+
+    async function showSystemNotification(title, body, tag) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const options = { body, icon: "./icon-512.png", tag, renotify: true };
+      try {
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.ready;
+          await reg.showNotification(title, options);
+          return;
+        }
+      } catch (_) {}
+      new Notification(title, options);
+    }
+
+    function sendEzanNotification(label) {
+      showSystemNotification("Ezan Vakti", `${state.name || "Dostum"}, ${label.toLowerCase()} ezanı okunuyor!`, "ezan-" + label);
+    }
+
+    function sendAskNotification(label) {
+      const body = state.style === "samimi"
+        ? `${state.name || "Dostum"}, ${label.toLowerCase()} vakti geldi, kıldın mı?`
+        : `${state.name || "Dostum"}, ${label.toLowerCase()} namazını kıldın mı?`;
+      showSystemNotification("NamazınıKıldınMı", body, "ask-" + label);
+    }
+
+    function calculateStreak() {
+      let streak = 0;
+      const d = new Date();
+      for (let i = 0; i < 365; i++) {
+        const k = d.toISOString().slice(0, 10);
+        const count = Object.values(state.days[k]?.done || {}).filter(Boolean).length;
+        if (count === 5) streak++;
+        else if (i > 0) break;
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function renderAll() {
+      document.getElementById("helloText").textContent = `Selam, ${state.name || "Dostum"}`;
+      document.getElementById("citySub").textContent = state.coords ? "GPS Konumu • Diyanet (13)" : `${state.city} • Diyanet (13)`;
+      document.getElementById("unlockHint").textContent = state.testUnlock ? "Test kilidi açık" : "Vakti gelince açılır";
+      currentStreak = calculateStreak();
+      document.getElementById("streakBadge").textContent = `🔥 ${currentStreak} Gün`;
+      renderPrayerList(); renderZikir(); renderSummary();
+    }
+
+    function renderPrayerList() {
+      const day = state.days[todayKey()] || { done: {} };
+      const wrap = document.getElementById("prayerList");
+      wrap.innerHTML = "";
+      PRAYERS.forEach(p => {
+        const isDone = !!day.done[p.key];
+        const unlocked = isPrayerTimeReached(p.key);
+        const row = document.createElement("div");
+        row.className = "prayer-item";
+        row.innerHTML = `
+          <div>
+            <span class="prayer-name">${p.label}</span>
+            <span class="prayer-time">${(timings[p.key] || "--:--").slice(0,5)}</span>
+            <span class="prayer-state">${isDone ? "Tamamlandı" : unlocked ? "Vakti girdi" : "Henüz vakti gelmedi"}</span>
+          </div>
+          <button class="check-btn ${isDone ? "done" : unlocked ? "" : "locked"}" type="button">
+            ${isDone ? "Kılındı ✓" : unlocked ? "Kıldım" : "🔒 Kilitli"}
+          </button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          if (!unlocked && !isDone) return alert(`${p.label} vakti gelmeden işaretlenemez.`);
+          day.done[p.key] = !day.done[p.key];
+          state.days[todayKey()] = day;
+          store.set("nk_v4_state", state);
+          renderAll();
+        });
+        wrap.appendChild(row);
+      });
+    }
+
+    function openReminderCard(p) {
+      activeReminderKey = p.key;
+      document.getElementById("reminderTitle").textContent = `${state.name || "Dostum"}, ${p.label.toLowerCase()} namazını kıldın mı?`;
+      document.getElementById("reminderBox").classList.remove("hidden");
+    }
+
+    function tickCountdown() {
+      const now = new Date();
+      let next = null;
+      for (const p of PRAYERS) {
+        const [hh, mm] = (timings[p.key] || "00:00").slice(0,5).split(":").map(Number);
+        const t = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+        if (t > now) { next = { ...p, target: t }; break; }
+      }
+      if (!next) {
+        const [hh, mm] = (timings.Fajr || "06:45").slice(0,5).split(":").map(Number);
+        next = { key: "Fajr", label: "Sabah", target: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, hh, mm, 0) };
+      }
+      const diff = Math.max(0, Math.floor((next.target - now) / 1000));
+      document.getElementById("nextLabel").textContent = `${next.label} Ezanına`;
+      document.getElementById("countdown").textContent =
+        `${String(Math.floor(diff/3600)).padStart(2,"0")}:${String(Math.floor((diff%3600)/60)).padStart(2,"0")}:${String(diff%60).padStart(2,"0")}`;
+
+      if (!state.onboarded) return;
+      const day = state.days[todayKey()];
+      let changed = false;
+
+      PRAYERS.forEach(p => {
+        if (day.done[p.key]) return;
+        const [hh, mm] = (timings[p.key] || "00:00").slice(0,5).split(":").map(Number);
+        const ezanTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0).getTime();
+        const askTime = ezanTime + 15 * 60000;
+        const snoozeUntil = day.snoozed[p.key] || 0;
+
+        if (now.getTime() >= ezanTime && !day.ezanNotified[p.key]) {
+          day.ezanNotified[p.key] = true;
+          changed = true;
+          sendEzanNotification(p.label);
+        }
+
+        if (snoozeUntil > 0) {
+          if (now.getTime() >= snoozeUntil) {
+            day.snoozed[p.key] = 0;
+            changed = true;
+            openReminderCard(p);
+            sendAskNotification(p.label);
+          }
+        } else if (now.getTime() >= askTime && !day.askNotified[p.key]) {
+          day.askNotified[p.key] = true;
+          changed = true;
+          openReminderCard(p);
+          sendAskNotification(p.label);
+        }
+      });
+
+      if (changed) store.set("nk_v4_state", state);
+    }
+
+    document.getElementById("yesPrayerBtn").addEventListener("click", () => {
+      if (!activeReminderKey) return;
+      const day = state.days[todayKey()];
+      day.done[activeReminderKey] = true;
+      day.snoozed[activeReminderKey] = 0;
+      activeReminderKey = null;
+      document.getElementById("reminderBox").classList.add("hidden");
+      store.set("nk_v4_state", state);
+      renderAll();
+    });
+
+    document.getElementById("snoozePrayerBtn").addEventListener("click", () => {
+      if (!activeReminderKey) return;
+      const day = state.days[todayKey()];
+      day.snoozed[activeReminderKey] = Date.now() + 15 * 60000;
+      activeReminderKey = null;
+      document.getElementById("reminderBox").classList.add("hidden");
+      store.set("nk_v4_state", state);
+      alert("15 dakika sonra tekrar hatırlatacağım.");
+    });
+
+    function applyZikirTheme(theme) {
+      const shell = document.getElementById("zikirShell");
+      shell.className = "zikir-shell";
+      if (theme && theme !== "silver") shell.classList.add("theme-" + theme);
+      document.querySelectorAll("#zikirColorRow .color-dot").forEach(dot => {
+        dot.classList.toggle("active", dot.dataset.theme === theme);
+      });
+    }
+    document.querySelectorAll("#zikirColorRow .color-dot").forEach(dot => {
+      dot.addEventListener("click", () => {
+        state.zikirTheme = dot.dataset.theme;
+        store.set("nk_v4_state", state);
+        applyZikirTheme(state.zikirTheme);
+      });
+    });
+
+    let resetClicks = 0, resetTimer = null;
+    function renderZikir() { document.getElementById("zikirLcd").textContent = String(state.zikirCount || 0).padStart(5, "0"); }
+    document.getElementById("zikirTapBtn").addEventListener("click", () => {
+      state.zikirCount = (state.zikirCount || 0) + 1;
+      store.set("nk_v4_state", state);
+      if (navigator.vibrate) navigator.vibrate(25);
+      renderZikir();
+    });
+    document.getElementById("zikirResetBtn").addEventListener("click", () => {
+      resetClicks++; clearTimeout(resetTimer);
+      if (resetClicks >= 2) { state.zikirCount = 0; resetClicks = 0; store.set("nk_v4_state", state); renderZikir(); }
+      else resetTimer = setTimeout(() => { resetClicks = 0; }, 500);
+    });
+
+    const streakModal = document.getElementById("streakModal");
+    document.getElementById("streakBadge").addEventListener("click", () => {
+      currentStreak = calculateStreak();
+      document.getElementById("modalStreakNum").textContent = currentStreak;
+      document.getElementById("modalStreakMsg").textContent = `Namazını Kıldın mı? uygulamasında ${currentStreak} günlük serim var!`;
+      streakModal.classList.remove("hidden");
+    });
+    document.getElementById("closeStreakModalBtn").addEventListener("click", () => streakModal.classList.add("hidden"));
+    streakModal.addEventListener("click", (e) => { if (e.target === streakModal) streakModal.classList.add("hidden"); });
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    document.getElementById("saveStreakImgBtn").addEventListener("click", () => {
+      const W = 720, H = 900;
+      const canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, W, H);
+
+      const pad = 16, r = 56;
+      drawRoundRect(ctx, pad, pad, W - pad * 2, H - pad * 2, r);
+      ctx.save(); ctx.clip();
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, "#065f46"); grad.addColorStop(0.6, "#033326"); grad.addColorStop(1, "#011c15");
+      ctx.fillStyle = grad; ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+      const glow = ctx.createRadialGradient(W / 2, 180, 20, W / 2, 180, 320);
+      glow.addColorStop(0, "rgba(254, 240, 138, 0.28)"); glow.addColorStop(1, "rgba(254, 240, 138, 0)");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+
+      drawRoundRect(ctx, pad, pad, W - pad * 2, H - pad * 2, r);
+      ctx.lineWidth = 8; ctx.strokeStyle = "#f59e0b"; ctx.stroke();
+      drawRoundRect(ctx, pad + 18, pad + 18, W - (pad + 18) * 2, H - (pad + 18) * 2, r - 14);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = "rgba(253, 224, 71, 0.55)"; ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(254, 240, 138, 0.9)"; ctx.font = "700 24px system-ui, -apple-system, sans-serif";
+      ctx.fillText("MERYEM ASEL KORKMAZ", W / 2, 92);
+      ctx.font = "128px system-ui, sans-serif"; ctx.fillText("🔥", W / 2, 265);
+      ctx.fillStyle = "#fef08a"; ctx.font = "900 160px system-ui, -apple-system, sans-serif";
+      ctx.fillText(String(currentStreak), W / 2, 435);
+      ctx.fillStyle = "#ffffff"; ctx.font = "800 42px system-ui, -apple-system, sans-serif";
+      ctx.fillText("Günlük Seri", W / 2, 505);
+
+      drawRoundRect(ctx, 72, 560, W - 144, 150, 28);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.30)"; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = "rgba(253, 224, 71, 0.35)"; ctx.stroke();
+      ctx.fillStyle = "#d1fae5"; ctx.font = "600 30px system-ui, -apple-system, sans-serif";
+      ctx.fillText("Namazını Kıldın mı? uygulamasında", W / 2, 622);
+      ctx.fillStyle = "#fef08a"; ctx.font = "800 34px system-ui, -apple-system, sans-serif";
+      ctx.fillText(`${currentStreak} günlük serim var!`, W / 2, 674);
+      ctx.fillStyle = "#fef08a"; ctx.font = "700 28px system-ui, -apple-system, sans-serif";
+      ctx.fillText("✦ NamazınıKıldınMı ✦", W / 2, 815);
+
+      const link = document.createElement("a");
+      link.download = `namaz-serim-${currentStreak}-gun.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    function renderSummary() {
+      const day = state.days[todayKey()];
+      const doneList = PRAYERS.filter(p => day.done[p.key]).map(p => p.label);
+      const missList = PRAYERS.filter(p => !day.done[p.key]).map(p => p.label);
+      document.getElementById("summaryText").innerHTML =
+        `Kılınan (${doneList.length}/5): <b>${doneList.join(", ") || "Henüz yok"}</b><br>Eksik: <b>${missList.join(", ") || "Hiç yok 🎉"}</b>`;
+      document.getElementById("quranYes").className = "yn-btn" + (day.quran === true ? " active-yes" : "");
+      document.getElementById("quranNo").className = "yn-btn" + (day.quran === false ? " active-no" : "");
+      document.getElementById("dhikrYes").className = "yn-btn" + (day.dhikr === true ? " active-yes" : "");
+      document.getElementById("dhikrNo").className = "yn-btn" + (day.dhikr === false ? " active-no" : "");
+    }
+
+    document.getElementById("quranYes").addEventListener("click", () => { state.days[todayKey()].quran = true; store.set("nk_v4_state", state); renderSummary(); });
+    document.getElementById("quranNo").addEventListener("click", () => { state.days[todayKey()].quran = false; store.set("nk_v4_state", state); renderSummary(); });
+    document.getElementById("dhikrYes").addEventListener("click", () => { state.days[todayKey()].dhikr = true; store.set("nk_v4_state", state); renderSummary(); });
+    document.getElementById("dhikrNo").addEventListener("click", () => { state.days[todayKey()].dhikr = false; store.set("nk_v4_state", state); renderSummary(); });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      state.name = document.getElementById("setName").value.trim() || state.name;
+      state.style = document.getElementById("setStyle").value;
+      state.testUnlock = document.getElementById("testUnlockToggle").checked;
+      store.set("nk_v4_state", state);
+      renderAll();
+      alert("Kaydedildi.");
+    });
+
+    document.getElementById("testNotifBtn").addEventListener("click", () => {
+      sendEzanNotification("Öğle");
+      setTimeout(() => sendAskNotification("Öğle"), 1200);
+    });
+
+    document.getElementById("changeCityBtn").addEventListener("click", () => {
+      const nextCity = prompt("İl adını yaz (örn: İstanbul, Ankara):", state.city);
+      if (nextCity && CITIES.includes(nextCity.trim())) {
+        state.city = nextCity.trim(); state.coords = null;
+        store.set("nk_v4_state", state);
+        renderAll(); fetchTimings();
+      }
+    });
+
+    document.querySelectorAll("#bottomNav button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#bottomNav button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["vakitler", "zikir", "ozet", "ayarlar"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab));
+      });
+    });
+
+    refreshGate();
+    if (state.onboarded && hasNotifGatePassed() && state.name) openApp();
+    setInterval(tickCountdown, 1000);
+    tickCountdown();
+  </script>
+</body>
+</html>
